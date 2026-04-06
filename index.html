@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowWell | Your Health, But Smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            glow: {
+              50: '#f9f3ff',
+              100: '#f2e6ff',
+              200: '#e8d2ff',
+              300: '#d8b0ff',
+              400: '#c17bff',
+              500: '#ad4dff',
+              600: '#9331e6',
+              700: '#7425b5',
+              800: '#551d82',
+              900: '#311444'
+            }
+          },
+          boxShadow: {
+            neon: '0 0 0 1px rgba(197, 104, 255, 0.35), 0 10px 35px rgba(133, 54, 255, 0.35), 0 0 55px rgba(208, 98, 255, 0.25)',
+            neonStrong: '0 0 0 1px rgba(222, 138, 255, 0.5), 0 16px 45px rgba(167, 67, 255, 0.55), 0 0 80px rgba(250, 136, 255, 0.35)',
+            softCard: '0 12px 35px rgba(8, 1, 20, 0.65)',
+          },
+          backdropBlur: {
+            xs: '2px'
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-9px)' }
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(200, 108, 255, 0.25), 0 0 35px rgba(168, 72, 255, 0.35)' },
+              '50%': { boxShadow: '0 0 0 10px rgba(200, 108, 255, 0), 0 0 48px rgba(252, 131, 255, 0.45)' }
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            gradientShift: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' }
+            }
+          },
+          animation: {
+            fadeUp: 'fadeUp 900ms ease-out both',
+            float: 'float 4s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 2.8s ease-in-out infinite',
+            spinSlow: 'spinSlow 18s linear infinite',
+            gradientShift: 'gradientShift 12s ease infinite'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #7b2fcf #12071f;
+    }
+
+    *::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: #12071f;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(#7b2fcf, #d25fff);
+      border-radius: 9999px;
+    }
+
+    body {
+      background: radial-gradient(circle at 8% 8%, rgba(198, 111, 255, 0.18), transparent 35%),
+                  radial-gradient(circle at 88% 25%, rgba(108, 33, 231, 0.25), transparent 38%),
+                  linear-gradient(130deg, #040207 0%, #0b0715 40%, #120a1f 75%, #1b0f2a 100%);
+      background-size: 180% 180%;
+      animation: gradientShift 16s ease infinite;
+    }
+
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 80%);
+    }
+  </style>
+</head>
+<body class="font-body text-glow-50 min-h-screen overflow-x-hidden antialiased">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
